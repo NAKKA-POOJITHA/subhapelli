@@ -1,0 +1,81 @@
+import { Profile } from '../types/profile';
+
+/**
+ * Realistic sample profiles strictly for initial development and preview.
+ * Marked with `isDemo: true` and stored locally so they are never mixed
+ * into real Firestore user records.
+ */
+export const DEMO_PROFILES: Profile[] = [
+  {
+    id: 'demo-female-1',
+    gender: 'female',
+    photoUrl: '/images/demo-female-1.jpg',
+    name: 'లక్ష్మీ ప్రసన్న (Lakshmi Prasanna)',
+    age: 24,
+    caste: 'కమ్మ (Kamma)',
+    contactNumber: '+91 98480 11223',
+    createdAt: Date.now() - 1000 * 60 * 30,
+    updatedAt: Date.now() - 1000 * 60 * 30,
+    isDemo: true,
+  },
+  {
+    id: 'demo-male-1',
+    gender: 'male',
+    photoUrl: '/images/demo-male-1.jpg',
+    name: 'సాయి కిరణ్ కుమార్ (Sai Kiran Kumar)',
+    age: 28,
+    caste: 'రెడ్డి (Reddy)',
+    contactNumber: '+91 98490 22334',
+    createdAt: Date.now() - 1000 * 60 * 60,
+    updatedAt: Date.now() - 1000 * 60 * 60,
+    isDemo: true,
+  },
+  {
+    id: 'demo-female-2',
+    gender: 'female',
+    photoUrl: '/images/demo-female-2.jpg',
+    name: 'శ్రావణి దేవి (Sravani Devi)',
+    age: 23,
+    caste: 'కాపు (Kapu)',
+    contactNumber: '+91 97010 33445',
+    createdAt: Date.now() - 1000 * 60 * 90,
+    updatedAt: Date.now() - 1000 * 60 * 90,
+    isDemo: true,
+  },
+  {
+    id: 'demo-male-2',
+    gender: 'male',
+    photoUrl: '/images/demo-male-2.jpg',
+    name: 'వంశీ కృష్ణ (Vamsi Krishna)',
+    age: 29,
+    caste: 'బ్రాహ్మణ (Brahmin)',
+    contactNumber: '+91 99480 44556',
+    createdAt: Date.now() - 1000 * 60 * 120,
+    updatedAt: Date.now() - 1000 * 60 * 120,
+    isDemo: true,
+  },
+  {
+    id: 'demo-female-3',
+    gender: 'female',
+    photoUrl: '/images/demo-female-3.jpg',
+    name: 'భవ్య శ్రీ (Bhavya Sri)',
+    age: 26,
+    caste: 'వైశ్య (Vysya)',
+    contactNumber: '+91 90001 55667',
+    createdAt: Date.now() - 1000 * 60 * 150,
+    updatedAt: Date.now() - 1000 * 60 * 150,
+    isDemo: true,
+  },
+  {
+    id: 'demo-male-3',
+    gender: 'male',
+    photoUrl: '/images/demo-male-3.jpg',
+    name: 'రాజేష్ వర్మ (Rajesh Varma)',
+    age: 31,
+    caste: 'క్షత్రియ (Kshatriya)',
+    contactNumber: '+91 94400 66778',
+    createdAt: Date.now() - 1000 * 60 * 180,
+    updatedAt: Date.now() - 1000 * 60 * 180,
+    isDemo: true,
+  },
+];

@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #741E32;
+  --color-maroon-dark: #581424;
+  --color-maroon-light: #922B43;
+  --color-cream: #FFF8EF;
+  --color-cream-dark: #F6EAD8;
+  --color-gold: #C6A15B;
+  --color-gold-light: #E2C78E;
+  --color-gold-dark: #A4803D;
+
+  --font-telugu: "Noto Sans Telugu", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Playfair Display", "Noto Sans Telugu", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-telugu);
+    background-color: #FFF8EF;
+    color: #2D1419;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #FFF8EF;
+  }
+}
+
+/* Subtle decorative traditional dot / rangoli texture */
+.bg-traditional-pattern {
+  background-color: #FFF8EF;
+  background-image: radial-gradient(rgba(198, 161, 91, 0.14) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #C6A15B;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #741E32;
+}
