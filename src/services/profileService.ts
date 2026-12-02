@@ -226,8 +226,10 @@ export async function deleteProfile(id: string, photoUrl?: string): Promise<void
   await deleteStoragePhotoSafely(photoUrl);
 }
 
-export async function verifySuperAdmin(userId: string): Promise<boolean> {
-  if (!supabase) return false;
+export type AdminVerificationResult = 'authorized' | 'unauthorized' | 'error';
+
+export async function verifySuperAdminStatus(userId: string): Promise<AdminVerificationResult> {
+  if (!supabase) return 'error';
   try {
     const { data, error } = await supabase
       .from(ADMINS_TABLE)
@@ -235,9 +237,13 @@ export async function verifySuperAdmin(userId: string): Promise<boolean> {
       .eq('user_id', userId)
       .maybeSingle();
 
-    if (error) return false;
-    return Boolean(data?.user_id);
+    if (error) return 'error';
+    return data?.user_id ? 'authorized' : 'unauthorized';
   } catch {
-    return false;
+    return 'error';
   }
+}
+
+export async function verifySuperAdmin(userId: string): Promise<boolean> {
+  return (await verifySuperAdminStatus(userId)) === 'authorized';
 }

@@ -10,7 +10,9 @@ create table if not exists public.admins (
 );
 
 alter table public.admins enable row level security;
+grant usage on schema public to anon, authenticated, service_role;
 grant select on public.admins to authenticated;
+grant all on table public.admins to service_role;
 
 drop policy if exists "Users can check own admin status" on public.admins;
 create policy "Users can check own admin status"
@@ -56,6 +58,7 @@ create trigger trg_profiles_updated_at
 alter table public.profiles enable row level security;
 grant select on public.profiles to anon, authenticated;
 grant insert, update, delete on public.profiles to authenticated;
+grant all on table public.profiles to service_role;
 
 -- Public visitors can only READ published profiles
 drop policy if exists "Public can read profiles" on public.profiles;

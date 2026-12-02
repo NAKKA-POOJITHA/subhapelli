@@ -1,11 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  AlertCircle,
   CheckCircle2,
   Edit3,
-  Eye,
-  EyeOff,
   Loader2,
   Lock,
   LogOut,
@@ -21,6 +18,7 @@ import { createProfile, deleteProfile, updateProfile } from '../services/profile
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useProfiles } from '../context/ProfilesContext';
+import { AdminCodeForm } from '../components/AdminCodeForm';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { ProfileFormModal } from '../components/ProfileFormModal';
 import { DeleteConfirmModal } from '../components/DeleteConfirmModal';
@@ -30,14 +28,7 @@ import { GenderFilter, Profile, ProfileFormInput } from '../types/profile';
 export const AdminPage: React.FC = () => {
   const { t } = useLanguage();
   const { realProfiles, loading: profilesLoading, refreshProfiles } = useProfiles();
-  const { adminUser, isSuperAdmin, authChecking, signInAdmin, signOutAdmin } = useAdminAuth();
-
-  // Login form state
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [loginLoading, setLoginLoading] = useState(false);
-  const [loginError, setLoginError] = useState<string | null>(null);
+  const { adminUser, isSuperAdmin, authChecking, signOutAdmin } = useAdminAuth();
 
   // Dashboard UI state
   const [searchQuery, setSearchQuery] = useState('');
@@ -55,24 +46,8 @@ export const AdminPage: React.FC = () => {
     }, 4000);
   };
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoginError(null);
-    setLoginLoading(true);
-    try {
-      await signInAdmin(email, password);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : t.toastError;
-      setLoginError(msg === 'UNAUTHORIZED_ADMIN' ? t.adminUnauthorized : msg);
-    } finally {
-      setLoginLoading(false);
-    }
-  };
-
   const handleLogout = async () => {
     await signOutAdmin();
-    setEmail('');
-    setPassword('');
   };
 
   const handleSaveProfile = async (
@@ -189,73 +164,7 @@ export const AdminPage: React.FC = () => {
             <p className="text-sm sm:text-base text-[#5C3A42]">{t.adminLoginSubtitle}</p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label htmlFor="admin-email" className="mb-1.5 block text-base font-bold text-[#2D1419]">
-                {t.adminEmailLabel}
-              </label>
-              <input
-                id="admin-email"
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="min-h-[54px] w-full rounded-2xl border-2 border-[#C6A15B]/50 bg-[#FFF8EF] px-4 text-lg outline-none transition focus:border-[#741E32] focus:bg-white"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="admin-password" className="mb-1.5 block text-base font-bold text-[#2D1419]">
-                {t.adminPasswordLabel}
-              </label>
-              <div className="relative">
-                <input
-                  id="admin-password"
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="min-h-[54px] w-full rounded-2xl border-2 border-[#C6A15B]/50 bg-[#FFF8EF] pl-4 pr-12 text-lg outline-none transition focus:border-[#741E32] focus:bg-white"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label="Toggle password visibility"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#741E32] hover:bg-[#741E32]/10 cursor-pointer"
-                >
-                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                </button>
-              </div>
-            </div>
-
-            {loginError && (
-              <div className="flex items-start gap-2 rounded-2xl border border-red-300 bg-red-50 p-3.5 text-sm font-bold text-red-800">
-                <AlertCircle className="h-5 w-5 shrink-0" />
-                <span>{loginError}</span>
-              </div>
-            )}
-
-            <motion.button
-              type="submit"
-              disabled={loginLoading}
-              whileTap={{ scale: 0.98 }}
-              className="flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[#741E32] px-6 text-xl font-extrabold text-[#FFF8EF] shadow-lg transition hover:bg-[#581424] disabled:opacity-70 cursor-pointer"
-            >
-              {loginLoading ? (
-                <>
-                  <Loader2 className="h-6 w-6 animate-spin" />
-                  <span>{t.adminLoggingIn}</span>
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="h-6 w-6 text-[#C6A15B]" />
-                  <span>{t.adminLoginBtn}</span>
-                </>
-              )}
-            </motion.button>
-          </form>
+          <AdminCodeForm inputId="admin-code" />
         </div>
       </motion.main>
     );
@@ -291,7 +200,7 @@ export const AdminPage: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-[#741E32]/10 px-3 py-1 text-xs font-extrabold text-[#741E32]">
               <ShieldCheck className="h-4 w-4" />
-              <span>{adminUser.email}</span>
+              <span>Super Admin</span>
             </div>
             <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#741E32]">
               {t.adminDashboardTitle}

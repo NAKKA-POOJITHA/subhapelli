@@ -74,10 +74,18 @@ describe('Shubha Pelli Matrimony Website', () => {
     expect(screen.getByText(/Lakshmi Prasanna/)).toBeInTheDocument();
   });
 
-  it('shows Supabase configuration notice or login gate on /admin and hides admin button from public visitors', () => {
+  it('shows Login button on main website without exposing admin actions until verified', async () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /switch language/i }));
     expect(screen.queryByText(/Admin • Add Profile/i)).not.toBeInTheDocument();
+
+    const loginBtn = screen.getByRole('button', { name: /^login$/i });
+    fireEvent.click(loginBtn);
+    expect(
+      await screen.findByRole('heading', {
+        name: /Supabase Configuration Needed|Super Admin Login/i,
+      })
+    ).toBeInTheDocument();
 
     cleanup();
     window.history.pushState({}, '', '/admin');

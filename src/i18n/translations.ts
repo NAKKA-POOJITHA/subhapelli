@@ -5,6 +5,8 @@ export interface TranslationSchema {
   brandTagline: string;
   navHome: string;
   navProfiles: string;
+  navLogin: string;
+  navAdmin: string;
   voiceGuideStart: string;
   voiceGuideStop: string;
   voiceCardRead: string;
@@ -42,10 +44,12 @@ export interface TranslationSchema {
   backToHome: string;
   adminLoginTitle: string;
   adminLoginSubtitle: string;
-  adminEmailLabel: string;
-  adminPasswordLabel: string;
+  adminCodeLabel: string;
+  adminCodePlaceholder: string;
+  adminRememberHint: string;
   adminLoginBtn: string;
   adminLoggingIn: string;
+  adminInvalidCode: string;
   adminUnauthorized: string;
   adminFirebaseMissingTitle: string;
   adminFirebaseMissingDesc: string;
@@ -103,6 +107,8 @@ export const translations: Record<Language, TranslationSchema> = {
     brandTagline: 'సంప్రదాయ వివాహ వేదిక',
     navHome: 'హోమ్',
     navProfiles: 'ప్రొఫైల్స్',
+    navLogin: 'లాగిన్',
+    navAdmin: 'అడ్మిన్',
     voiceGuideStart: 'వినండి',
     voiceGuideStop: 'ఆపండి',
     voiceCardRead: 'వివరాలు వినండి',
@@ -142,11 +148,13 @@ export const translations: Record<Language, TranslationSchema> = {
     profilesCountLabel: 'ప్రొఫైల్స్',
     backToHome: 'హోమ్‌కు వెళ్ళండి',
     adminLoginTitle: 'సూపర్ అడ్మిన్ లాగిన్',
-    adminLoginSubtitle: 'వివాహ ప్రొఫైల్స్ నిర్వహించడానికి దయచేసి లాగిన్ అవ్వండి',
-    adminEmailLabel: 'అడ్మిన్ ఇమెయిల్',
-    adminPasswordLabel: 'పాస్‌వర్డ్',
+    adminLoginSubtitle: 'వివాహ ప్రొఫైల్స్ నిర్వహించడానికి అడ్మిన్ కోడ్ నమోదు చేయండి',
+    adminCodeLabel: 'అడ్మిన్ కోడ్',
+    adminCodePlaceholder: 'కోడ్ నమోదు చేయండి',
+    adminRememberHint: 'ఒకసారి లాగిన్ అయితే, మీరు లాగ్ అవుట్ చేసే వరకు అలాగే ఉంటారు.',
     adminLoginBtn: 'లాగిన్ అవ్వండి',
     adminLoggingIn: 'లాగిన్ అవుతోంది...',
+    adminInvalidCode: 'తప్పు కోడ్. దయచేసి సరైన అడ్మిన్ కోడ్ నమోదు చేయండి.',
     adminUnauthorized: 'మీ ఖాతాకు సూపర్ అడ్మిన్ అనుమతి లేదు.',
     adminFirebaseMissingTitle: 'Supabase సెటప్ అవసరం',
     adminFirebaseMissingDesc:
@@ -203,6 +211,8 @@ export const translations: Record<Language, TranslationSchema> = {
     brandTagline: 'Traditional Indian Matrimony',
     navHome: 'Home',
     navProfiles: 'Profiles',
+    navLogin: 'Login',
+    navAdmin: 'Admin',
     voiceGuideStart: 'Voice Guide',
     voiceGuideStop: 'Stop Voice',
     voiceCardRead: 'Listen Details',
@@ -242,11 +252,13 @@ export const translations: Record<Language, TranslationSchema> = {
     profilesCountLabel: 'Profiles',
     backToHome: 'Back to Home',
     adminLoginTitle: 'Super Admin Login',
-    adminLoginSubtitle: 'Sign in securely to add, edit, or delete matrimony profiles',
-    adminEmailLabel: 'Admin Email',
-    adminPasswordLabel: 'Password',
-    adminLoginBtn: 'Sign In as Super Admin',
-    adminLoggingIn: 'Signing in...',
+    adminLoginSubtitle: 'Enter your single admin code to add, edit, or delete profiles',
+    adminCodeLabel: 'Admin Code',
+    adminCodePlaceholder: 'Enter code',
+    adminRememberHint: 'You will stay logged in always until you tap Logout.',
+    adminLoginBtn: 'Unlock Admin Dashboard',
+    adminLoggingIn: 'Verifying...',
+    adminInvalidCode: 'Incorrect admin code. Please try again.',
     adminUnauthorized: 'This account does not have Super Admin permissions.',
     adminFirebaseMissingTitle: 'Supabase Configuration Needed',
     adminFirebaseMissingDesc:
